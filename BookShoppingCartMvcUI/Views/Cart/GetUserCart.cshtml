@@ -1,69 +1,149 @@
 ﻿@model ShoppingCart
 @{
-    ViewData["Title"] = "GetUserCart";
+    ViewData["Title"] = "Shopping Cart";
 }
 
-<div style="width:90%;margin:auto" class="mt-2">
-    @if (Model != null && Model.CartDetails != null && Model.CartDetails.Count > 0)
-    {
-        <h5>My Cart</h5>
-
-        <table class="table table-striped">
-            <tr>
-                <th>Book</th>
-                <th>Image</th>
-                <th>Genre</th>
-                <th>Unit Price(INR)</th>
-                <th>Total Price</th>
-                <th>Action</th>
-            </tr>
-            @foreach (var item in Model.CartDetails)
-            {
-                <tr>
-                    <td>@item.Book.BookName</td>
-                    <td>
-                        @if (string.IsNullOrEmpty(item.Book.Image))
-                        {
-                            <img src="/images/NoImage.png" style="width:80px;height:100px" />
-                        }
-                        else
-                        {
-                            <img src="/images/@item.Book.Image" style="width:80px;height:100px" />
-                        }
-                    </td>
-                    <td>@item.Book.Genre.GenreName</td>
-                    <td>@item.Book.Price X @item.Quantity</td>
-                    <td>@(item.Book.Price * item.Quantity)</td>
-                    <td>
-                        @* Increase Quantity button should be invisible if not enough stock*@
-                        @if (item.Quantity < item.Book.Stock.Quantity)
-                        {
-                            <a class="btn btn-info" href="/Cart/AddItem?bookId=@item.BookId&&redirect=1">+</a>
-                        }
-                        else
-                        {
-                            <span style="border: 1px solid;padding: 8px 8px;color: red;border-radius: 5px;margin-right:4px">Out of stock </span>
-                        }
-                        @* Decrement button *@
-                        <a class="btn btn-info" href="/cart/removeitem?bookid=@item.BookId">-</a>
-                    </td>
-                </tr>
-            }
-        </table>
-
-        <div class="my-2">
-            <h5>Total(INR): </h5>
-            @(Model.CartDetails.Select(item => item.Book.Price * item.Quantity).Sum())
-        </div>
-
-        <div class="my-2">
-            <a class="btn btn-primary" href="/Cart/Checkout">Checkout</a>
-        </div>
-
-    }
-    else
-    {
-        <h5>Cart is empty</h5>
-    }
+<!-- Page Header -->
+<div class="mb-8">
+    <h1 class="text-4xl font-bold text-gray-900 dark:text-white">
+        <i class="fas fa-shopping-cart mr-3 text-blue-600"></i>Your Shopping Cart
+    </h1>
 </div>
+
+@if (Model != null && Model.CartDetails != null && Model.CartDetails.Count > 0)
+{
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Cart Items -->
+        <div class="lg:col-span-2">
+            <div class="bg-white dark:bg-slate-800 rounded-xl shadow-lg overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="gradient-primary text-white">
+                            <tr>
+                                <th class="px-6 py-4 text-left font-semibold">Book</th>
+                                <th class="px-6 py-4 text-left font-semibold">Price</th>
+                                <th class="px-6 py-4 text-left font-semibold">Quantity</th>
+                                <th class="px-6 py-4 text-left font-semibold">Total</th>
+                                <th class="px-6 py-4 text-center font-semibold">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                            @foreach (var item in Model.CartDetails)
+                            {
+                                <tr class="hover:bg-gray-50 dark:hover:bg-slate-700 transition">
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center space-x-4">
+                                            <div class="w-16 h-20 bg-gray-100 dark:bg-slate-700 rounded-lg overflow-hidden flex-shrink-0">
+                                                @if (string.IsNullOrEmpty(item.Book.Image))
+                                                {
+                                                    <img src="/images/NoImage.png" alt="@item.Book.BookName" class="w-full h-full object-cover" />
+                                                }
+                                                else
+                                                {
+                                                    <img src="/images/@item.Book.Image" alt="@item.Book.BookName" class="w-full h-full object-cover" />
+                                                }
+                                            </div>
+                                            <div>
+                                                <h4 class="font-semibold text-gray-900 dark:text-white">@item.Book.BookName</h4>
+                                                <p class="text-sm text-gray-600 dark:text-gray-400">@item.Book.Genre.GenreName</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 font-semibold text-gray-900 dark:text-white">
+                                        $@item.Book.Price.ToString("F2")
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-4 py-2 bg-gray-100 dark:bg-slate-700 rounded-lg font-semibold text-gray-900 dark:text-white">
+                                            @item.Quantity
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 font-bold text-blue-600 dark:text-blue-400 text-lg">
+                                        @{
+                                            double itemTotal = item.Book.Price * item.Quantity;
+                                        }
+                                        $@itemTotal.ToString("F2")
+                                    </td>
+                                    <td class="px-6 py-4 text-center">
+                                        <div class="flex items-center justify-center space-x-2">
+                                            @if (item.Quantity < item.Book.Stock.Quantity)
+                                            {
+                                                <a href="/Cart/AddItem?bookId=@item.BookId&&redirect=1" class="bg-green-500 hover:bg-green-600 text-white w-8 h-8 rounded-lg flex items-center justify-center transition font-bold text-lg" title="Add more">
+                                                    +
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <button disabled class="bg-gray-300 text-gray-600 w-8 h-8 rounded-lg opacity-50 cursor-not-allowed" title="Out of stock">+</button>
+                                            }
+                                            <a href="/cart/removeitem?bookid=@item.BookId" class="bg-red-500 hover:bg-red-600 text-white w-8 h-8 rounded-lg flex items-center justify-center transition font-bold text-lg" title="Remove">
+                                                −
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Continue Shopping -->
+            <div class="mt-6">
+                <a href="/Home/Index" class="text-blue-600 dark:text-blue-400 hover:text-blue-700 font-semibold flex items-center transition">
+                    <i class="fas fa-arrow-left mr-2"></i>Continue Shopping
+                </a>
+            </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="lg:col-span-1">
+            <div class="bg-gradient-primary rounded-xl shadow-lg p-6 text-white sticky top-24">
+                <h2 class="text-2xl font-bold mb-6 flex items-center">
+                    <i class="fas fa-receipt mr-3"></i>Order Summary
+                </h2>
+
+                @{
+                    decimal subtotal = (decimal)Model.CartDetails.Select(item => item.Book.Price * item.Quantity).Sum();
+                    decimal tax = subtotal * 0.1m; // 10% tax
+                    decimal total = subtotal + tax;
+                }
+
+                <div class="space-y-3 mb-6 border-b border-blue-300 pb-6">
+                    <div class="flex justify-between">
+                        <span>Subtotal</span>
+                        <span class="font-semibold">$@subtotal.ToString("F2")</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Tax (10%)</span>
+                        <span class="font-semibold">$@tax.ToString("F2")</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Items</span>
+                        <span class="font-semibold">@Model.CartDetails.Count</span>
+                    </div>
+                </div>
+
+                <div class="flex justify-between text-2xl font-bold mb-6">
+                    <span>Total</span>
+                    <span>$@total.ToString("F2")</span>
+                </div>
+
+                <a href="/Cart/Checkout" class="w-full bg-white text-blue-600 py-3 rounded-lg font-bold hover:bg-blue-50 transition flex items-center justify-center">
+                    <i class="fas fa-credit-card mr-2"></i>Proceed to Checkout
+                </a>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="text-center py-16 bg-gray-100 dark:bg-slate-800 rounded-xl">
+        <i class="fas fa-shopping-cart text-6xl text-gray-400 dark:text-gray-600 mb-4"></i>
+        <h2 class="text-3xl font-bold text-gray-700 dark:text-gray-300 mb-3">Your Cart is Empty</h2>
+        <p class="text-gray-600 dark:text-gray-400 mb-8 text-lg">Start shopping to add books to your cart</p>
+        <a href="/Home/Index" class="btn-primary-custom text-white px-8 py-3 rounded-lg font-semibold inline-flex items-center">
+            <i class="fas fa-shopping-bags mr-2"></i>Start Shopping
+        </a>
+    </div>
+}
 

@@ -3,55 +3,157 @@
     Layout = "_AdminLayout";
     ViewData["Title"] = "AllOrders";
 }
-<div style="width:100%" class="mt-2">
-    <h4> Orders</h4>
-    @if (Model != null && Model.Count() > 0)
-    {
-        <table class="table table-striped">
-            <tr>
-                <th>OrderDate</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>MobileNo</th>
-                <th>Address</th>
-                <th>PaymentStatus</th>
-                <th>OrderStatus</th>
-                <th>Actions</th>
 
-            </tr>
-            @foreach (var order in Model)
-            {
-                <tr>
-                    <td>@order.CreateDate.ToString("dd-MM-yyyy")</td>
-                    <td>@order.Name</td>
-                    <td>@order.MobileNumber</td>
-                    <td>@order.Email</td>
-                    <td>@order.Address</td>
-                    <td>@order.PaymentMethod | @(order.IsPaid ? "Paid" : "Not Paid")</td>
-                    <td>@order.OrderStatus.StatusName</td>
-                    <td>
-                        <button type="button" data-bs-toggle="modal" data-bs-target="#modal-@order.Id" class="btn btn-primary">
-                            Order-Detail
-                        </button>
-                        <a asp-action="UpdateOrderStatus" asp-route-orderId="@order.Id" class="btn btn-info">Change Order Status</a>
-                        <a asp-action="TogglePaymentStatus" asp-route-orderId="@order.Id" class="btn btn-info">Toggle Payment Status</a>
-
-                   @* appending modal div here *@
-                   @* Make sure to put this partial tag inside this td block, otherwise it can cause layout related problem*@
-                   @await Html.PartialAsync("/Views/AdminOperations/_OrderDetailModal.cshtml",new OrderDetailModalDTO{DivId=order.Id.ToString(), OrderDetail=order.OrderDetail})
-                    </td>
-
-                </tr>
-
-            }
-        </table>
-
-    }
-    else
-    {
-        <h5>No orders</h5>
-    }
-
-
+<!-- Page Header -->
+<div class="mb-8">
+    <h1 class="text-4xl font-bold text-gray-900 dark:text-white">
+        <i class="fas fa-shopping-cart mr-3 text-blue-600"></i>Customer Orders
+    </h1>
+    <p class="text-gray-600 dark:text-gray-400 mt-2">Manage and track all customer orders</p>
 </div>
+
+@if (Model != null && Model.Any())
+{
+    <div class="bg-white dark:bg-slate-800 rounded-xl shadow-lg overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead class="gradient-primary text-white">
+                    <tr>
+                        <th class="px-6 py-4 text-left font-semibold">Order Date</th>
+                        <th class="px-6 py-4 text-left font-semibold">Customer Name</th>
+                        <th class="px-6 py-4 text-left font-semibold">Email</th>
+                        <th class="px-6 py-4 text-left font-semibold">Phone</th>
+                        <th class="px-6 py-4 text-left font-semibold">Payment</th>
+                        <th class="px-6 py-4 text-left font-semibold">Status</th>
+                        <th class="px-6 py-4 text-center font-semibold">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                    @foreach (var order in Model)
+                    {
+                        <tr class="hover:bg-gray-50 dark:hover:bg-slate-700 transition">
+                            <td class="px-6 py-4 text-gray-700 dark:text-gray-300">@order.CreateDate.ToString("dd-MM-yyyy")</td>
+                            <td class="px-6 py-4 font-semibold text-gray-900 dark:text-white">@order.Name</td>
+                            <td class="px-6 py-4 text-gray-700 dark:text-gray-300">@order.Email</td>
+                            <td class="px-6 py-4 text-gray-700 dark:text-gray-300">@order.MobileNumber</td>
+                            <td class="px-6 py-4">
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold 
+                                    @(order.IsPaid ? "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200" : 
+                                      "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200")">
+                                    @order.PaymentMethod | @(order.IsPaid ? "✓ Paid" : "✗ Pending")
+                                </span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">
+                                    @order.OrderStatus?.StatusName
+                                </span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center justify-center gap-2 flex-wrap">
+                                    <button type="button" onclick="openOrderModal('@order.Id')" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-2 rounded-lg text-sm font-semibold transition">
+                                        <i class="fas fa-eye mr-1"></i>Details
+                                    </button>
+                                    <button type="button" class="bg-yellow-500 hover:bg-yellow-600 text-white px-3 py-2 rounded-lg text-sm font-semibold transition" onclick="toggleStatusDropdown('@order.Id')">
+                                        <i class="fas fa-edit mr-1"></i>Status
+                                    </button>
+                                    <div id="status-panel-@order.Id" class="hidden fixed inset-0 bg-black/50 z-40 flex items-center justify-center" onclick="closeStatusDropdown('@order.Id')">
+                                        <div class="bg-white dark:bg-slate-800 rounded-lg shadow-xl p-6 w-96" onclick="event.stopPropagation()">
+                                            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Update Order Status</h3>
+                                            <select id="status-select-@order.Id" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-slate-700 dark:text-white mb-4">
+                                                <option value="">Select New Status...</option>
+                                                <option value="1">Pending</option>
+                                                <option value="2">Processing</option>
+                                                <option value="3">Shipped</option>
+                                                <option value="4">Delivered</option>
+                                                <option value="5">Cancelled</option>
+                                            </select>
+                                            <div class="flex gap-3">
+                                                <button type="button" onclick="updateOrderStatus('@order.Id')" class="flex-1 bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg font-semibold transition">
+                                                    <i class="fas fa-check mr-2"></i>Update
+                                                </button>
+                                                <button type="button" onclick="closeStatusDropdown('@order.Id')" class="flex-1 bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg font-semibold transition">
+                                                    <i class="fas fa-times mr-2"></i>Cancel
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <a asp-action="TogglePaymentStatus" asp-route-orderId="@order.Id" class="bg-green-500 hover:bg-green-600 text-white px-3 py-2 rounded-lg text-sm font-semibold transition">
+                                        <i class="fas fa-money-bill mr-1"></i>Payment
+                                    </a>
+                                    @await Html.PartialAsync("/Views/AdminOperations/_OrderDetailModal.cshtml",new OrderDetailModalDTO{DivId=order.Id.ToString(), OrderDetail=order.OrderDetail})
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+else
+{
+    <div class="text-center py-12 bg-gray-100 dark:bg-slate-800 rounded-xl">
+        <i class="fas fa-inbox text-5xl text-gray-400 dark:text-gray-600 mb-4"></i>
+        <h3 class="text-2xl font-bold text-gray-700 dark:text-gray-300 mb-2">No Orders Yet</h3>
+        <p class="text-gray-600 dark:text-gray-400">Orders will appear here when customers place them</p>
+    </div>
+}
+
+<script>
+    function toggleStatusDropdown(orderId) {
+        const panel = document.getElementById(`status-panel-${orderId}`);
+        if (panel) {
+            panel.classList.toggle('hidden');
+        }
+    }
+
+    function closeStatusDropdown(orderId) {
+        const panel = document.getElementById(`status-panel-${orderId}`);
+        if (panel) {
+            panel.classList.add('hidden');
+        }
+    }
+
+    function updateOrderStatus(orderId) {
+        const statusSelect = document.getElementById(`status-select-${orderId}`);
+        const newStatusId = statusSelect.value;
+        
+        if (!newStatusId) {
+            alert('Please select a status');
+            return;
+        }
+
+        // Send update to server
+        fetch(`/AdminOperations/UpdateOrderStatusApi`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                orderId: parseInt(orderId),
+                orderStatusId: parseInt(newStatusId)
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert('Status updated successfully');
+                location.reload();
+            } else {
+                alert('Error updating status: ' + (data.message || 'Unknown error'));
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error updating status');
+        });
+    }
+
+    function openOrderModal(orderId) {
+        const modal = document.getElementById(`modal-${orderId}`);
+        if (modal) {
+            modal.classList.remove('hidden');
+        }
+    }
+</script>
 

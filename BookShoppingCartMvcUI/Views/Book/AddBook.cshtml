@@ -2,45 +2,83 @@
 @{
     Layout = "_AdminLayout";
 }
-<div style="width:50%">
-    <h2> Add Book </h2>
-    <a asp-action="Index" asp-controller="Book" class="btn btn-primary">Back</a>
-    <form asp-action="AddBook" enctype="multipart/form-data">
-        @* <input type="hidden" asp-for="Id" /> *@
 
-        <div class="my-2">
-            <label>Book*</label>
-            <input type="text" class="form-control" asp-for="BookName" />
-            <span asp-validation-for="BookName" class="text-danger"></span>
+<div class="max-w-2xl mx-auto">
+    <!-- Page Header -->
+    <div class="mb-8">
+        <h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-2">
+            <i class="fas fa-plus-circle mr-3 text-blue-600"></i>Add New Book
+        </h1>
+        <p class="text-gray-600 dark:text-gray-400">Fill in the details to add a new book to your inventory</p>
+    </div>
+
+    <!-- Back Button -->
+    <a asp-action="Index" asp-controller="Book" class="text-blue-600 dark:text-blue-400 hover:text-blue-700 font-semibold flex items-center mb-6 transition">
+        <i class="fas fa-arrow-left mr-2"></i>Back to Books
+    </a>
+
+    <!-- Form -->
+    <form asp-action="AddBook" enctype="multipart/form-data" class="bg-white dark:bg-slate-800 rounded-xl shadow-lg p-8 space-y-6">
+        <!-- Book Name -->
+        <div>
+            <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                <i class="fas fa-book mr-2"></i>Book Name *
+            </label>
+            <input type="text" class="w-full px-4 py-3 border-2 border-gray-300 dark:border-gray-600 rounded-lg focus:border-blue-500 dark:bg-slate-700 dark:text-white transition" 
+                   asp-for="BookName" placeholder="Enter book name" />
+            <span asp-validation-for="BookName" class="text-red-500 text-sm mt-1 block"></span>
         </div>
 
-        <div class="my-2">
-            <label>Author*</label>
-            <input type="text" class="form-control" asp-for="AuthorName" />
-            <span asp-validation-for="AuthorName" class="text-danger"></span>
+        <!-- Author Name -->
+        <div>
+            <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                <i class="fas fa-user mr-2"></i>Author Name *
+            </label>
+            <input type="text" class="w-full px-4 py-3 border-2 border-gray-300 dark:border-gray-600 rounded-lg focus:border-blue-500 dark:bg-slate-700 dark:text-white transition" 
+                   asp-for="AuthorName" placeholder="Enter author name" />
+            <span asp-validation-for="AuthorName" class="text-red-500 text-sm mt-1 block"></span>
         </div>
 
-        <div class="my-2">
-            <label>Genre*</label>
-            <select class="form-control" asp-for="GenreId" asp-items="Model.GenreList">
-                <option value="">Select Genre</option>
+        <!-- Genre -->
+        <div>
+            <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                <i class="fas fa-filter mr-2"></i>Genre *
+            </label>
+            <select class="w-full px-4 py-3 border-2 border-gray-300 dark:border-gray-600 rounded-lg focus:border-blue-500 dark:bg-slate-700 dark:text-white transition" 
+                    asp-for="GenreId" asp-items="Model.GenreList">
+                <option value="">-- Select Genre --</option>
             </select>
-            <span asp-validation-for="GenreId" class="text-danger"></span>
+            <span asp-validation-for="GenreId" class="text-red-500 text-sm mt-1 block"></span>
         </div>
 
-        <div class="my-2">
-            <label>Price*</label>
-            <input type="number" class="form-control" asp-for="Price" />
-            <span asp-validation-for="Price" class="text-danger"></span>
+        <!-- Price -->
+        <div>
+            <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                <i class="fas fa-dollar-sign mr-2"></i>Price *
+            </label>
+            <input type="number" step="0.01" class="w-full px-4 py-3 border-2 border-gray-300 dark:border-gray-600 rounded-lg focus:border-blue-500 dark:bg-slate-700 dark:text-white transition" 
+                   asp-for="Price" placeholder="Enter price" />
+            <span asp-validation-for="Price" class="text-red-500 text-sm mt-1 block"></span>
         </div>
 
-        <div class="my-2">
-            <label>Image</label>
-            <input type="file" class="form-control" asp-for="ImageFile" />
+        <!-- Image -->
+        <div>
+            <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                <i class="fas fa-image mr-2"></i>Book Cover Image
+            </label>
+            <input type="file" class="w-full px-4 py-3 border-2 border-gray-300 dark:border-gray-600 rounded-lg focus:border-blue-500 dark:bg-slate-700 dark:text-white transition" 
+                   asp-for="ImageFile" accept="image/*" />
+            <p class="text-sm text-gray-500 dark:text-gray-400 mt-2">Recommended size: 200x300px (JPG, PNG)</p>
         </div>
 
-        <div class="my-2">
-            <button type="submit" class="btn btn-info">Add</button>
+        <!-- Buttons -->
+        <div class="flex gap-4 pt-6 border-t border-gray-200 dark:border-gray-700">
+            <button type="submit" class="flex-1 btn-primary-custom text-white py-3 rounded-lg font-semibold flex items-center justify-center">
+                <i class="fas fa-save mr-2"></i>Add Book
+            </button>
+            <a asp-action="Index" asp-controller="Book" class="flex-1 bg-gray-300 hover:bg-gray-400 dark:bg-gray-600 dark:hover:bg-gray-700 text-gray-800 dark:text-white py-3 rounded-lg font-semibold flex items-center justify-center transition">
+                <i class="fas fa-times mr-2"></i>Cancel
+            </a>
         </div>
     </form>
 </div>

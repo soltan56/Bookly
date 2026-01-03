@@ -1,7 +1,40 @@
 ﻿
 @{
-    ViewData["Title"] = "OrderFailure";
+    ViewData["Title"] = "Order Failed";
 }
 
-<h1>Order was failed.</h1>
+<div class="min-h-screen flex items-center justify-center py-12">
+    <div class="text-center">
+        <!-- Error Icon -->
+        <div class="mb-8">
+            <div class="w-24 h-24 bg-red-100 dark:bg-red-900 rounded-full flex items-center justify-center mx-auto">
+                <i class="fas fa-times-circle text-5xl text-red-500"></i>
+            </div>
+        </div>
+
+        <!-- Error Message -->
+        <h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-3">Order Failed</h1>
+        <p class="text-xl text-gray-600 dark:text-gray-400 mb-8">
+            Unfortunately, we couldn't process your order. Please try again.
+        </p>
+
+        <!-- Error Details Box -->
+        <div class="bg-red-50 dark:bg-red-900 border-2 border-red-200 dark:border-red-700 rounded-xl p-6 mb-8 inline-block">
+            <p class="text-gray-700 dark:text-gray-300">
+                <i class="fas fa-exclamation-triangle mr-2 text-red-600"></i>
+                If the issue persists, please contact our support team.
+            </p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/Cart/GetUserCart" class="btn-primary-custom text-white px-8 py-3 rounded-lg font-semibold flex items-center justify-center">
+                <i class="fas fa-shopping-cart mr-2"></i>Back to Cart
+            </a>
+            <a href="/Home/Index" class="bg-gray-300 hover:bg-gray-400 dark:bg-gray-600 dark:hover:bg-gray-700 text-gray-800 dark:text-white px-8 py-3 rounded-lg font-semibold flex items-center justify-center transition">
+                <i class="fas fa-home mr-2"></i>Go to Home
+            </a>
+        </div>
+    </div>
+</div>
 

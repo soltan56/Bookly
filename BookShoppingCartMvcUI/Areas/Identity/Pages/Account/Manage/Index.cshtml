@@ -5,24 +5,52 @@
     ViewData["ActivePage"] = ManageNavPages.Index;
 }
 
-<h3>@ViewData["Title"]</h3>
+<!-- Status Message -->
 <partial name="_StatusMessage" for="StatusMessage" />
-<div class="row">
-    <div class="col-md-6">
-        <form id="profile-form" method="post">
-            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
-            <div class="form-floating mb-3">
-                <input asp-for="Username" class="form-control" placeholder="Please choose your username." disabled />
-                <label asp-for="Username" class="form-label"></label>
-            </div>
-            <div class="form-floating mb-3">
-                <input asp-for="Input.PhoneNumber" class="form-control" placeholder="Please enter your phone number."/>
-                <label asp-for="Input.PhoneNumber" class="form-label"></label>
-                <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
-            </div>
-            <button id="update-profile-button" type="submit" class="w-100 btn btn-lg btn-primary">Save</button>
-        </form>
-    </div>
+
+<!-- Profile Form -->
+<div class="mb-8">
+    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">
+        <i class="fas fa-user-circle text-blue-600 mr-3"></i>Profile Information
+    </h2>
+    
+    <form id="profile-form" method="post" class="space-y-6">
+        <!-- Validation Summary -->
+        <div asp-validation-summary="ModelOnly" class="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 px-4 py-3 rounded-lg" role="alert"></div>
+        
+        <!-- Username Field -->
+        <div>
+            <label asp-for="Username" class="block text-sm font-semibold text-gray-900 dark:text-white mb-2">
+                <i class="fas fa-at text-blue-600 mr-2"></i>Username
+            </label>
+            <input asp-for="Username" 
+                   class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-slate-700 text-gray-900 dark:text-white" 
+                   placeholder="Username" 
+                   disabled />
+            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Your username cannot be changed</p>
+        </div>
+        
+        <!-- Phone Number Field -->
+        <div>
+            <label asp-for="Input.PhoneNumber" class="block text-sm font-semibold text-gray-900 dark:text-white mb-2">
+                <i class="fas fa-phone text-blue-600 mr-2"></i>Phone Number
+            </label>
+            <input asp-for="Input.PhoneNumber" 
+                   class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-slate-700 text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition" 
+                   placeholder="+1 (555) 000-0000" />
+            <span asp-validation-for="Input.PhoneNumber" class="text-red-600 dark:text-red-400 text-sm mt-1 block"></span>
+        </div>
+        
+        <!-- Submit Button -->
+        <div class="flex gap-3 pt-4">
+            <button type="submit" class="btn-primary-custom text-white px-8 py-3 rounded-lg font-semibold flex items-center justify-center transition">
+                <i class="fas fa-save mr-2"></i>Save Changes
+            </button>
+            <a href="/" class="bg-gray-300 hover:bg-gray-400 dark:bg-gray-600 dark:hover:bg-gray-700 text-gray-800 dark:text-white px-8 py-3 rounded-lg font-semibold flex items-center transition">
+                <i class="fas fa-times mr-2"></i>Cancel
+            </a>
+        </div>
+    </form>
 </div>
 
 @section Scripts {

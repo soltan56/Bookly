@@ -9,18 +9,22 @@
     }
 }
 
-<h1>Manage your account</h1>
+<!-- Page Header -->
+<div class="gradient-primary rounded-2xl p-8 sm:p-12 text-white shadow-xl mb-8">
+    <h1 class="text-4xl font-bold mb-2">Manage your account</h1>
+    <p class="text-blue-100">Change your account settings</p>
+</div>
 
-<div>
-    <h2>Change your account settings</h2>
-    <hr />
-    <div class="row">
-        <div class="col-md-3">
-            <partial name="_ManageNav" />
-        </div>
-        <div class="col-md-9">
-            @RenderBody()
-        </div>
+<!-- Main Container -->
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+    <!-- Sidebar Navigation -->
+    <div class="lg:col-span-1">
+        <partial name="_ManageNav" />
+    </div>
+    
+    <!-- Content Area -->
+    <div class="lg:col-span-3 bg-white dark:bg-slate-800 rounded-2xl shadow-lg p-8">
+        @RenderBody()
     </div>
 </div>
 

@@ -2,21 +2,41 @@
 @{
     Layout = "_AdminLayout";
 }
-@* @Html.ValidationSummary() *@
-<div style="width:50%">
-<h2> Add Genre </h2>
-<a asp-action="Index" asp-controller="Genre" class="btn btn-primary">Back</a>
-<form asp-action="AddGenre">
-   @* <input type="hidden" asp-for="Id" /> *@
 
-   <div class="my-2">
-      <label>Genre</label>
-      <input type="text" class="form-control" asp-for="GenreName" />
-            <span asp-validation-for="GenreName" class="text-danger"></span>
-   </div>
+<div class="max-w-lg mx-auto">
+    <!-- Page Header -->
+    <div class="mb-8">
+        <h1 class="text-4xl font-bold text-gray-900 dark:text-white mb-2">
+            <i class="fas fa-plus-circle mr-3 text-blue-600"></i>Add New Genre
+        </h1>
+        <p class="text-gray-600 dark:text-gray-400">Create a new book category</p>
+    </div>
 
-   <div class="my-2">
-      <button type="submit" class="btn btn-info">Add</button>
-   </div>
-</form>
+    <!-- Back Button -->
+    <a asp-action="Index" asp-controller="Genre" class="text-blue-600 dark:text-blue-400 hover:text-blue-700 font-semibold flex items-center mb-6 transition">
+        <i class="fas fa-arrow-left mr-2"></i>Back to Genres
+    </a>
+
+    <!-- Form -->
+    <form asp-action="AddGenre" class="bg-white dark:bg-slate-800 rounded-xl shadow-lg p-8 space-y-6">
+        <!-- Genre Name -->
+        <div>
+            <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                <i class="fas fa-tag mr-2"></i>Genre Name *
+            </label>
+            <input type="text" class="w-full px-4 py-3 border-2 border-gray-300 dark:border-gray-600 rounded-lg focus:border-blue-500 dark:bg-slate-700 dark:text-white transition" 
+                   asp-for="GenreName" placeholder="Enter genre name" />
+            <span asp-validation-for="GenreName" class="text-red-500 text-sm mt-1 block"></span>
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex gap-4 pt-6 border-t border-gray-200 dark:border-gray-700">
+            <button type="submit" class="flex-1 btn-primary-custom text-white py-3 rounded-lg font-semibold flex items-center justify-center">
+                <i class="fas fa-save mr-2"></i>Add Genre
+            </button>
+            <a asp-action="Index" asp-controller="Genre" class="flex-1 bg-gray-300 hover:bg-gray-400 dark:bg-gray-600 dark:hover:bg-gray-700 text-gray-800 dark:text-white py-3 rounded-lg font-semibold flex items-center justify-center transition">
+                <i class="fas fa-times mr-2"></i>Cancel
+            </a>
+        </div>
+    </form>
 </div>

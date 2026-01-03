@@ -1,7 +1,9 @@
 ﻿using BookShoppingCartMvcUI.Constants;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
 
 namespace BookShoppingCartMvcUI.Controllers;
 
@@ -9,9 +11,12 @@ namespace BookShoppingCartMvcUI.Controllers;
 public class AdminOperationsController : Controller
 {
     private readonly IUserOrderRepository _userOrderRepository;
-    public AdminOperationsController(IUserOrderRepository userOrderRepository)
+    private readonly UserManager<IdentityUser> _userManager;
+    
+    public AdminOperationsController(IUserOrderRepository userOrderRepository, UserManager<IdentityUser> userManager)
     {
         _userOrderRepository = userOrderRepository;
+        _userManager = userManager;
     }
 
     public async Task<IActionResult> AllOrders()
@@ -78,6 +83,29 @@ public class AdminOperationsController : Controller
         return RedirectToAction(nameof(UpdateOrderStatus), new { orderId = data.OrderId });
     }
 
+    [HttpPost]
+    public async Task<IActionResult> UpdateOrderStatusApi([FromBody] UpdateOrderStatusModel data)
+    {
+        try
+        {
+            if (!ModelState.IsValid)
+            {
+                return Json(new { success = false, message = "Invalid data" });
+            }
+            await _userOrderRepository.ChangeOrderStatus(data);
+            return Json(new { success = true, message = "Status updated successfully" });
+        }
+        catch (Exception ex)
+        {
+            return Json(new { success = false, message = "Error updating status: " + ex.Message });
+        }
+    }
+
+    public async Task<IActionResult> ManageUsers()
+    {
+        var users = await _userManager.Users.ToListAsync();
+        return View(users);
+    }
 
     public IActionResult Dashboard()
     {

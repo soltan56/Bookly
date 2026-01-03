@@ -81,6 +81,25 @@ namespace BookShoppingCartMvcUI.Controllers
 
         }
 
+        [HttpPost]
+        public async Task<IActionResult> UpdateGenreApi([FromBody] GenreDTO genreToUpdate)
+        {
+            try
+            {
+                if (!ModelState.IsValid)
+                {
+                    return Json(new { success = false, message = "Invalid data" });
+                }
+                var genre = new Genre { GenreName = genreToUpdate.GenreName, Id = genreToUpdate.Id };
+                await _genreRepo.UpdateGenre(genre);
+                return Json(new { success = true, message = "Genre updated successfully" });
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = "Error updating genre: " + ex.Message });
+            }
+        }
+
         public async Task<IActionResult> DeleteGenre(int id)
         {
             var genre = await _genreRepo.GetGenreById(id);

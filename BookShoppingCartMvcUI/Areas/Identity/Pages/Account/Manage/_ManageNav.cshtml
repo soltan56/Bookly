@@ -2,15 +2,51 @@
 @{
     var hasExternalLogins = (await SignInManager.GetExternalAuthenticationSchemesAsync()).Any();
 }
-<ul class="nav nav-pills flex-column">
-    <li class="nav-item"><a class="nav-link @ManageNavPages.IndexNavClass(ViewContext)" id="profile" asp-page="./Index">Profile</a></li>
-    <li class="nav-item"><a class="nav-link @ManageNavPages.EmailNavClass(ViewContext)" id="email" asp-page="./Email">Email</a></li>
-    <li class="nav-item"><a class="nav-link @ManageNavPages.ChangePasswordNavClass(ViewContext)" id="change-password" asp-page="./ChangePassword">Password</a></li>
+
+<!-- Navigation Menu -->
+<nav class="space-y-2">
+    <!-- Profile -->
+    <a asp-page="./Index" 
+       class="block px-4 py-3 rounded-lg font-semibold transition @(ManageNavPages.IndexNavClass(ViewContext) == "active" ? "bg-blue-600 text-white" : "bg-gray-100 dark:bg-slate-700 text-gray-900 dark:text-gray-300 hover:bg-blue-100 dark:hover:bg-slate-600")">
+        <i class="fas fa-user-circle mr-2"></i>Profile
+    </a>
+    
+    <!-- Email -->
+    <a asp-page="./Email" 
+       class="block px-4 py-3 rounded-lg font-semibold transition @(ManageNavPages.EmailNavClass(ViewContext) == "active" ? "bg-blue-600 text-white" : "bg-gray-100 dark:bg-slate-700 text-gray-900 dark:text-gray-300 hover:bg-blue-100 dark:hover:bg-slate-600")">
+        <i class="fas fa-envelope mr-2"></i>Email
+    </a>
+    
+    <!-- Password -->
+    <a asp-page="./ChangePassword" 
+       class="block px-4 py-3 rounded-lg font-semibold transition @(ManageNavPages.ChangePasswordNavClass(ViewContext) == "active" ? "bg-blue-600 text-white" : "bg-gray-100 dark:bg-slate-700 text-gray-900 dark:text-gray-300 hover:bg-blue-100 dark:hover:bg-slate-600")">
+        <i class="fas fa-lock mr-2"></i>Password
+    </a>
+    
+    <!-- External Logins -->
     @if (hasExternalLogins)
     {
-        <li id="external-logins" class="nav-item"><a id="external-login" class="nav-link @ManageNavPages.ExternalLoginsNavClass(ViewContext)" asp-page="./ExternalLogins">External logins</a></li>
+        <a asp-page="./ExternalLogins" 
+           class="block px-4 py-3 rounded-lg font-semibold transition @(ManageNavPages.ExternalLoginsNavClass(ViewContext) == "active" ? "bg-blue-600 text-white" : "bg-gray-100 dark:bg-slate-700 text-gray-900 dark:text-gray-300 hover:bg-blue-100 dark:hover:bg-slate-600")">
+            <i class="fas fa-link mr-2"></i>External Logins
+        </a>
     }
-    <li class="nav-item"><a class="nav-link @ManageNavPages.TwoFactorAuthenticationNavClass(ViewContext)" id="two-factor" asp-page="./TwoFactorAuthentication">Two-factor authentication</a></li>
-    <li class="nav-item"><a class="nav-link @ManageNavPages.PersonalDataNavClass(ViewContext)" id="personal-data" asp-page="./PersonalData">Personal data</a></li>
-    <li class="nav-item"><a class="nav-link" href="/UserOrder/UserOrders">My Orders</a></li>
-</ul>
+    
+    <!-- Two-Factor Authentication -->
+    <a asp-page="./TwoFactorAuthentication" 
+       class="block px-4 py-3 rounded-lg font-semibold transition @(ManageNavPages.TwoFactorAuthenticationNavClass(ViewContext) == "active" ? "bg-blue-600 text-white" : "bg-gray-100 dark:bg-slate-700 text-gray-900 dark:text-gray-300 hover:bg-blue-100 dark:hover:bg-slate-600")">
+        <i class="fas fa-shield-alt mr-2"></i>2FA
+    </a>
+    
+    <!-- Personal Data -->
+    <a asp-page="./PersonalData" 
+       class="block px-4 py-3 rounded-lg font-semibold transition @(ManageNavPages.PersonalDataNavClass(ViewContext) == "active" ? "bg-blue-600 text-white" : "bg-gray-100 dark:bg-slate-700 text-gray-900 dark:text-gray-300 hover:bg-blue-100 dark:hover:bg-slate-600")">
+        <i class="fas fa-file-alt mr-2"></i>Personal Data
+    </a>
+    
+    <!-- My Orders -->
+    <a href="/UserOrder/UserOrders" 
+       class="block px-4 py-3 rounded-lg font-semibold transition bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 hover:bg-green-200 dark:hover:bg-green-800/30">
+        <i class="fas fa-shopping-bag mr-2"></i>My Orders
+    </a>
+</nav>

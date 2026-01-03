@@ -5,38 +5,76 @@
     ViewData["ActivePage"] = ManageNavPages.Email;
 }
 
-<h3>@ViewData["Title"]</h3>
+<!-- Status Message -->
 <partial name="_StatusMessage" for="StatusMessage" />
-<div class="row">
-    <div class="col-md-6">
-        <form id="email-form" method="post">
-            <div asp-validation-summary="All" class="text-danger" role="alert"></div>
-            @if (Model.IsEmailConfirmed)
-            {
-                <div class="form-floating mb-3 input-group">
-                    <input asp-for="Email" class="form-control" placeholder="Please enter your email." disabled />
-                        <div class="input-group-append">
-                            <span class="h-100 input-group-text text-success font-weight-bold">✓</span>
-                        </div>
-                    <label asp-for="Email" class="form-label"></label>
+
+<!-- Email Management Form -->
+<div class="mb-8">
+    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">
+        <i class="fas fa-envelope text-blue-600 mr-3"></i>Email Management
+    </h2>
+    
+    <form id="email-form" method="post" class="space-y-6 max-w-md">
+        <!-- Validation Summary -->
+        <div asp-validation-summary="All" class="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 px-4 py-3 rounded-lg" role="alert"></div>
+        
+        <!-- Current Email -->
+        @if (Model.IsEmailConfirmed)
+        {
+            <div>
+                <label asp-for="Email" class="block text-sm font-semibold text-gray-900 dark:text-white mb-2">
+                    <i class="fas fa-check-circle text-green-600 mr-2"></i>Current Email (Verified)
+                </label>
+                <div class="flex items-center gap-3">
+                    <input asp-for="Email" 
+                           class="flex-1 px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-slate-700 text-gray-900 dark:text-white" 
+                           placeholder="Your email" 
+                           disabled />
+                    <span class="text-green-600 text-2xl">✓</span>
                 </div>
-            }
-            else
-            {
-                <div class="form-floating mb-3">
-                    <input asp-for="Email" class="form-control" placeholder="Please enter your email." disabled />
-                    <label asp-for="Email" class="form-label"></label>
-                    <button id="email-verification" type="submit" asp-page-handler="SendVerificationEmail" class="btn btn-link">Send verification email</button>
-                </div>
-            }
-            <div class="form-floating mb-3">
-                <input asp-for="Input.NewEmail" class="form-control" autocomplete="email" aria-required="true" placeholder="Please enter new email." />
-                <label asp-for="Input.NewEmail" class="form-label"></label>
-                <span asp-validation-for="Input.NewEmail" class="text-danger"></span>
             </div>
-            <button id="change-email-button" type="submit" asp-page-handler="ChangeEmail" class="w-100 btn btn-lg btn-primary">Change email</button>
-        </form>
-    </div>
+        }
+        else
+        {
+            <div>
+                <label asp-for="Email" class="block text-sm font-semibold text-gray-900 dark:text-white mb-2">
+                    <i class="fas fa-exclamation-triangle text-yellow-600 mr-2"></i>Current Email (Unverified)
+                </label>
+                <div class="flex flex-col gap-3">
+                    <input asp-for="Email" 
+                           class="px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-slate-700 text-gray-900 dark:text-white" 
+                           placeholder="Your email" 
+                           disabled />
+                    <button type="submit" asp-page-handler="SendVerificationEmail" class="bg-yellow-600 hover:bg-yellow-700 text-white px-4 py-2 rounded-lg font-semibold flex items-center justify-center transition">
+                        <i class="fas fa-paper-plane mr-2"></i>Send Verification Email
+                    </button>
+                </div>
+            </div>
+        }
+        
+        <!-- New Email -->
+        <div>
+            <label asp-for="Input.NewEmail" class="block text-sm font-semibold text-gray-900 dark:text-white mb-2">
+                <i class="fas fa-at text-blue-600 mr-2"></i>New Email
+            </label>
+            <input asp-for="Input.NewEmail" 
+                   class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-slate-700 text-gray-900 dark:text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition" 
+                   autocomplete="email" 
+                   aria-required="true" 
+                   placeholder="newemail@example.com" />
+            <span asp-validation-for="Input.NewEmail" class="text-red-600 dark:text-red-400 text-sm mt-1 block"></span>
+        </div>
+        
+        <!-- Submit Button -->
+        <div class="flex gap-3 pt-4">
+            <button type="submit" asp-page-handler="ChangeEmail" class="btn-primary-custom text-white px-8 py-3 rounded-lg font-semibold flex items-center transition">
+                <i class="fas fa-save mr-2"></i>Update Email
+            </button>
+            <a href="/Identity/Account/Manage" class="bg-gray-300 hover:bg-gray-400 dark:bg-gray-600 dark:hover:bg-gray-700 text-gray-800 dark:text-white px-8 py-3 rounded-lg font-semibold flex items-center transition">
+                <i class="fas fa-times mr-2"></i>Cancel
+            </a>
+        </div>
+    </form>
 </div>
 
 @section Scripts {

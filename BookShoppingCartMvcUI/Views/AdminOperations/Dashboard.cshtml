@@ -2,5 +2,81 @@
     Layout = "_AdminLayout";
 }
 
-<h2>Welcome</h2>
+<!-- Bookly Branding Section -->
+<div class="text-center mb-12">
+    <div class="flex items-center justify-center">
+        <i class="fas fa-book bookly-book-icon text-blue-500"></i>
+        <h1 class="bookly-glitch">Bookly</h1>
+    </div>
+    <p class="text-lg text-gray-600 dark:text-gray-400 mt-4">Admin Control Center</p>
+</div>
+
+<!-- Welcome Banner -->
+<div class="gradient-primary rounded-2xl p-8 sm:p-12 text-white shadow-xl mb-12">
+    <h2 class="text-5xl font-bold mb-3">Welcome Back, Admin! 👋</h2>
+    <p class="text-lg text-blue-100">Manage your book store with ease</p>
+</div>
+
+<!-- Admin Menu -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <!-- Books Management -->
+    <a href="/Book/Index" class="card-hover bg-white dark:bg-slate-800 rounded-xl shadow-lg p-8 text-center hover:shadow-xl transition">
+        <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-book text-3xl text-blue-600"></i>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Books</h3>
+        <p class="text-gray-600 dark:text-gray-400 mb-4">Manage book inventory, add, edit, or delete books</p>
+        <span class="btn-primary-custom text-white px-6 py-2 rounded-lg font-semibold inline-flex items-center justify-center">
+            <i class="fas fa-arrow-right mr-2"></i>Manage
+        </span>
+    </a>
+
+    <!-- Genres Management -->
+    <a href="/Genre/Index" class="card-hover bg-white dark:bg-slate-800 rounded-xl shadow-lg p-8 text-center hover:shadow-xl transition">
+        <div class="w-16 h-16 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-list text-3xl text-purple-600"></i>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Genres</h3>
+        <p class="text-gray-600 dark:text-gray-400 mb-4">Manage book categories and genres</p>
+        <span class="btn-primary-custom text-white px-6 py-2 rounded-lg font-semibold inline-flex items-center justify-center">
+            <i class="fas fa-arrow-right mr-2"></i>Manage
+        </span>
+    </a>
+
+    <!-- Stock Management -->
+    <a href="/Stock/Index" class="card-hover bg-white dark:bg-slate-800 rounded-xl shadow-lg p-8 text-center hover:shadow-xl transition">
+        <div class="w-16 h-16 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-warehouse text-3xl text-green-600"></i>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Stock</h3>
+        <p class="text-gray-600 dark:text-gray-400 mb-4">Manage book stock and inventory levels</p>
+        <span class="btn-primary-custom text-white px-6 py-2 rounded-lg font-semibold inline-flex items-center justify-center">
+            <i class="fas fa-arrow-right mr-2"></i>Manage
+        </span>
+    </a>
+
+    <!-- Orders Management -->
+    <a href="/AdminOperations/AllOrders" class="card-hover bg-white dark:bg-slate-800 rounded-xl shadow-lg p-8 text-center hover:shadow-xl transition">
+        <div class="w-16 h-16 bg-orange-100 dark:bg-orange-900 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-shopping-cart text-3xl text-orange-600"></i>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Orders</h3>
+        <p class="text-gray-600 dark:text-gray-400 mb-4">View and manage customer orders</p>
+        <span class="btn-primary-custom text-white px-6 py-2 rounded-lg font-semibold inline-flex items-center justify-center">
+            <i class="fas fa-arrow-right mr-2"></i>Manage
+        </span>
+    </a>
+
+    <!-- Reports -->
+    <a href="/Reports/TopFiveSellingBooks" class="card-hover bg-white dark:bg-slate-800 rounded-xl shadow-lg p-8 text-center hover:shadow-xl transition">
+        <div class="w-16 h-16 bg-red-100 dark:bg-red-900 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-chart-line text-3xl text-red-600"></i>
+        </div>
+        <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Reports</h3>
+        <p class="text-gray-600 dark:text-gray-400 mb-4">View sales reports and statistics</p>
+        <span class="btn-primary-custom text-white px-6 py-2 rounded-lg font-semibold inline-flex items-center justify-center">
+            <i class="fas fa-arrow-right mr-2"></i>View
+        </span>
+    </a>
+</div>
 

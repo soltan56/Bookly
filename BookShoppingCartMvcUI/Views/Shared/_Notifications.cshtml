@@ -1,15 +1,31 @@
 ﻿@if (TempData["successMessage"] is not null)
 {
-    <div class="alert alert-success alert-dismissible fade show" role="alert">
-        @TempData["successMessage"]
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    <div class="bg-green-50 dark:bg-green-900 border-l-4 border-green-500 rounded-lg p-4 mb-4 flex items-start justify-between animate-pulse" role="alert">
+        <div class="flex items-start">
+            <i class="fas fa-check-circle text-green-600 dark:text-green-400 text-xl mr-3 mt-1"></i>
+            <div>
+                <h3 class="font-bold text-green-900 dark:text-green-100">Success!</h3>
+                <p class="text-green-800 dark:text-green-300 text-sm">@TempData["successMessage"]</p>
+            </div>
+        </div>
+        <button type="button" class="text-green-600 dark:text-green-400 hover:text-green-900 dark:hover:text-green-100" onclick="this.parentElement.style.display='none';">
+            <i class="fas fa-times"></i>
+        </button>
     </div>
 }
 
 @if (TempData["errorMessage"] is not null)
 {
-    <div class="alert alert-danger alert-dismissible fade show" role="alert">
-        @TempData["errorMessage"]
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    <div class="bg-red-50 dark:bg-red-900 border-l-4 border-red-500 rounded-lg p-4 mb-4 flex items-start justify-between animate-pulse" role="alert">
+        <div class="flex items-start">
+            <i class="fas fa-exclamation-circle text-red-600 dark:text-red-400 text-xl mr-3 mt-1"></i>
+            <div>
+                <h3 class="font-bold text-red-900 dark:text-red-100">Error!</h3>
+                <p class="text-red-800 dark:text-red-300 text-sm">@TempData["errorMessage"]</p>
+            </div>
+        </div>
+        <button type="button" class="text-red-600 dark:text-red-400 hover:text-red-900 dark:hover:text-red-100" onclick="this.parentElement.style.display='none';">
+            <i class="fas fa-times"></i>
+        </button>
     </div>
 }

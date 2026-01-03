@@ -1,76 +1,148 @@
 ﻿@model IEnumerable<Order>
 @{
 }
-<div style="width:100%" class="mt-2">
-    <a href="/Identity/Account/Manage" class="btn btn-primary my-2">Back</a>
 
-    <h4>My Orders</h4>
-    @if (Model != null && Model.Count() > 0)
-    {
-        <table class="table table-striped">
-            <tr>
-                <th>OrderDate</th>
-                <th>OrderStatus</th>
-            </tr>
-            @foreach (var order in Model)
-            {
-                <tr>
-                    <td>@order.CreateDate.ToString("dd-MM-yyyy")</td>
-                    <td>@order.OrderStatus.StatusName</td>
-                </tr>
-                @if (order.OrderDetail != null && order.OrderDetail.Count > 0)
-                {
-                    <tr>
-                        <td>
-                            <table class="table table-striped">
-                                <tr>
-                                    <td>
-                                        Total:
-                                    </td>
-                                    <td>
-                                        @(order.OrderDetail.Select(item => item.Book.Price * item.Quantity).Sum())
-
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <th>Book</th>
-                                    <th>Image</th>
-                                    <th>Genre</th>
-                                    <th>Unit Price(INR)</th>
-                                    <th>Total Price</th>
-                                </tr>
-                                @foreach (var item in order.OrderDetail)
-                                {
-                                    <tr>
-                                        <td>@item.Book.BookName</td>
-                                        <td>
-                                            @if (string.IsNullOrEmpty(item.Book.Image))
-                                            {
-                                                <img src="/images/NoImage.png" style="width:80px;height:100px" />
-                                            }
-                                            else
-                                            {
-                                                <img src="/images/@item.Book.Image" style="width:80px;height:100px" />
-                                            }
-                                        </td>
-                                        <td>@item.Book.Genre.GenreName</td>
-                                        <td>@item.Book.Price X @item.Quantity</td>
-                                        <td> @(item.Book.Price * item.Quantity) </td>
-                                    </tr>
-                                }
-                            </table>
-                        </td>
-                    </tr>
-                }
-            }
-        </table>
-
-    }
-    else
-    {
-        <h5>No orders</h5>
-    }
+<!-- Page Header -->
+<div class="mb-8">
+    <h1 class="text-4xl font-bold text-gray-900 dark:text-white">
+        <i class="fas fa-history mr-3 text-blue-600"></i>My Orders
+    </h1>
+    <p class="text-gray-600 dark:text-gray-400 mt-2">View your order history</p>
 </div>
+
+<!-- Back Button -->
+<a href="/Identity/Account/Manage" class="text-blue-600 dark:text-blue-400 hover:text-blue-700 font-semibold flex items-center mb-6 transition">
+    <i class="fas fa-arrow-left mr-2"></i>Back to Account
+</a>
+
+@if (Model != null && Model.Any())
+{
+    <div class="space-y-6">
+        @foreach (var order in Model)
+        {
+            <div class="bg-white dark:bg-slate-800 rounded-xl shadow-lg p-6 border-l-4 border-blue-600">
+                <!-- Order Header -->
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6 pb-6 border-b border-gray-200 dark:border-gray-700">
+                    <div>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">
+                            <i class="fas fa-calendar mr-2"></i>
+                            <strong>Order Date:</strong> @order.CreateDate.ToString("dd-MM-yyyy")
+                        </p>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
+                            <i class="fas fa-tag mr-2"></i>
+                            <strong>Order ID:</strong> #@order.Id
+                        </p>
+                    </div>
+                    <div class="text-right">
+                        <span class="inline-flex items-center px-4 py-2 rounded-full font-bold text-sm
+                            @(order.OrderStatus?.StatusName == "Delivered" ? "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200" :
+                              order.OrderStatus?.StatusName == "Pending" ? "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200" :
+                              "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200")">
+                            <i class="fas fa-circle text-xs mr-2"></i>@order.OrderStatus?.StatusName
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Order Items -->
+                @if (order.OrderDetail != null && order.OrderDetail.Any())
+                {
+                    <div class="mb-6">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4">Order Items</h3>
+                        <div class="space-y-4">
+                            @foreach (var item in order.OrderDetail)
+                            {
+                                <div class="flex gap-4 pb-4 border-b border-gray-200 dark:border-gray-700 last:border-b-0">
+                                    <!-- Item Image -->
+                                    <div class="w-20 h-24 bg-gray-100 dark:bg-slate-700 rounded-lg overflow-hidden flex-shrink-0">
+                                        @if (string.IsNullOrEmpty(item.Book?.Image))
+                                        {
+                                            <img src="/images/NoImage.png" alt="Book" class="w-full h-full object-cover" />
+                                        }
+                                        else
+                                        {
+                                            <img src="/images/@item.Book.Image" alt="Book" class="w-full h-full object-cover" />
+                                        }
+                                    </div>
+
+                                    <!-- Item Details -->
+                                    <div class="flex-1">
+                                        <h4 class="font-semibold text-gray-900 dark:text-white">@item.Book?.BookName</h4>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">by @item.Book?.AuthorName</p>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
+                                            <span class="bg-gray-100 dark:bg-slate-700 px-2 py-1 rounded text-xs">@item.Book?.Genre?.GenreName</span>
+                                        </p>
+                                    </div>
+
+                                    <!-- Item Price -->
+                                    <div class="text-right">
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">Qty: <span class="font-bold">@item.Quantity</span></p>
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">
+                                            @item.Book?.Price X @item.Quantity = <span class="font-bold text-blue-600">$@(item.Book?.Price * item.Quantity)</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+
+                        <!-- Order Total -->
+                        <div class="mt-6 pt-6 border-t-2 border-gray-300 dark:border-gray-600">
+                            <div class="flex justify-end">
+                                <div class="text-right">
+                                    <p class="text-gray-700 dark:text-gray-300 mb-2">
+                                        <strong>Order Total:</strong> 
+                                        <span class="text-2xl font-bold text-blue-600 dark:text-blue-400 ml-2">
+                                            $@(order.OrderDetail.Select(item => (decimal)(item.Book?.Price ?? 0) * item.Quantity).Sum().ToString("F2"))
+                                        </span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+                <!-- Shipping Details -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t border-gray-200 dark:border-gray-700">
+                    <div>
+                        <h4 class="font-bold text-gray-900 dark:text-white mb-3 flex items-center">
+                            <i class="fas fa-map-marker-alt text-blue-600 mr-2"></i>Shipping Address
+                        </h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">
+                            <strong>@order.Name</strong><br />
+                            @order.Address<br />
+                            @order.Email<br />
+                            @order.MobileNumber
+                        </p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-900 dark:text-white mb-3 flex items-center">
+                            <i class="fas fa-credit-card text-blue-600 mr-2"></i>Payment Details
+                        </h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">
+                            <strong>Method:</strong> @order.PaymentMethod<br />
+                            <strong>Status:</strong> 
+                            <span class="inline-flex items-center px-2 py-1 rounded text-xs font-bold mt-1
+                                @(order.IsPaid ? "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200" : 
+                                  "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200")">
+                                @(order.IsPaid ? "✓ Paid" : "✗ Pending")
+                            </span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="text-center py-16 bg-gray-100 dark:bg-slate-800 rounded-xl">
+        <i class="fas fa-inbox text-6xl text-gray-400 dark:text-gray-600 mb-4"></i>
+        <h2 class="text-3xl font-bold text-gray-700 dark:text-gray-300 mb-3">No Orders Yet</h2>
+        <p class="text-gray-600 dark:text-gray-400 mb-8 text-lg">Start shopping to place your first order</p>
+        <a href="/Home/Index" class="btn-primary-custom text-white px-8 py-3 rounded-lg font-semibold inline-flex items-center">
+            <i class="fas fa-shopping-bags mr-2"></i>Start Shopping
+        </a>
+    </div>
+}
 
 
 
